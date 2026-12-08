@@ -170,8 +170,7 @@ def push_webhook(payload: dict) -> tuple[str, list[dict]]:
     url = os.environ.get(WEBHOOK_ENV, "").strip()
     log_rows: list[dict] = []
     if not url:
-        log_rows.append({"webhook": redact_url("https://unset.invalid") if False else None,
-                         "endpoint": None, "attempt": 1, "result": "SKIPPED",
+        log_rows.append({"endpoint": None, "attempt": 1, "result": "SKIPPED",
                          "reason": f"{WEBHOOK_ENV} not set; no outbound call made",
                          "ts": _utcnow()})
         return "SKIPPED", log_rows
@@ -238,6 +237,10 @@ def main(argv: list[str] | None = None) -> int:
     if bad:
         print(f"violations detected in {len(bad)} rule(s); exit non-zero", file=sys.stderr)
         return 1
+    if push_status == "FAIL":
+        # a failed push must not look like a clean handoff (proposal boundary)
+        print("webhook push FAILED; exit non-zero", file=sys.stderr)
+        return 5
     return 0
 
 

@@ -1,20 +1,20 @@
 # Business data consistency report
 
-- generated_at (UTC): 2026-12-08T05:46:44.199364+00:00
+- generated_at (UTC): 2026-12-08T05:58:13.542872+00:00
 - rules executed: 13 / disabled: 0
 
 | rule | violating rows | first ids (ascending, max 20) |
 |---|---|---|
-| amount_nonnegative_int | 1 | b4b20fbe-0b04-4fe9-8d98-55361c7f33f0 |
-| line_sum_matches_master | 3 | 021576c2-fbc4-48b6-85cd-551784fc3d2f, b4b20fbe-0b04-4fe9-8d98-55361c7f33f0, beccd59f-98b0-43d3-825f-bf13e6eb762c |
-| currency_allowed | 1 | 021576c2-fbc4-48b6-85cd-551784fc3d2f |
-| registration_count_matches | 2 | 0cb37b32-119b-4e7c-a5e8-432da4fb2aaa, de7ec40e-5c24-4abe-af7c-85cff791b1d2 |
-| waitlist_count_matches | 1 | 29f6ced9-13f4-468d-b663-e7a6cbdfdbf2 |
-| remaining_slots_nonnegative | 1 | 6b4dc6c0-18ed-4a9f-bf54-e6d53e0f56f8 |
-| opportunity_status_allowed | 1 | f150f55c-7585-444c-9935-93fa45a803a9 |
-| transition_allowed | 1 | 9eb65314-f575-469d-bd03-de0659a91cef |
-| no_followup_after_close | 1 | 22f2718b-be2a-47bf-bb38-af12b372e021 |
-| registration_refs_exist | 1 | 6180ed23-e487-4838-afb6-c464396061cb |
-| opportunity_company_exists | 1 | bdad6545-8db0-4782-962d-d645dd5ce225 |
-| soft_deleted_contact_not_active | 1 | 220d217e-3c15-4a7a-a649-982ebdd831ec |
-| created_before_updated_and_event_window | 1 | 2e3e680d-9cab-42ba-b46f-704bd80972bc |
+| amount_nonnegative_int | 1 | 33867c62-f509-489f-9b9b-ae1298950d68 |
+| line_sum_matches_master | 3 | 0b0aa2f7-ce8f-4385-96b3-1fd54534b3d0, 2d7f430e-3247-4722-b011-03c4c4255375, 33867c62-f509-489f-9b9b-ae1298950d68 |
+| currency_allowed | 1 | 0b0aa2f7-ce8f-4385-96b3-1fd54534b3d0 |
+| registration_count_matches | 1 | 20de1fe8-7b64-4b12-8440-883fe6557e40 |
+| waitlist_count_matches | 1 | 37580b0e-5590-48fb-b956-a9d2414e3580 |
+| remaining_slots_nonnegative | 1 | 4e9a27ff-d874-4a39-b25f-e3e0df262c8e |
+| opportunity_status_allowed | 1 | 4a093f86-b647-49a6-a4b0-fd643962509e |
+| transition_allowed | 1 | 34d87491-78c9-4473-8c28-5a024e4eb611 |
+| no_followup_after_close | 1 | 12bf1d9c-7f0e-4eab-85c0-2e42607bd303 |
+| registration_refs_exist | 1 | 040db488-1fff-4304-a8d5-679731e77d81 |
+| opportunity_company_exists | 1 | b458d182-26ce-4fba-8522-29f775c3870b |
+| soft_deleted_contact_not_active | 1 | d43c44d5-ccb4-4865-b9ba-ab8ce2969212 |
+| created_before_updated_and_event_window | 1 | e82c3a2a-ab24-4b3e-9496-ad0058321c55 |

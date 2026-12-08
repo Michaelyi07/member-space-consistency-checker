@@ -284,12 +284,20 @@ def seed_violations(conn, now: datetime, ids: dict) -> dict:
         (fu, *_base(now).values(), closed_opp, "post-close follow-up", now + timedelta(days=3)))
     out["no_followup_after_close"] = fu
 
-    vid = _uuid()  # registration_refs_exist: dangling member
+    vid = _uuid()  # registration_refs_exist: dangling member on a dedicated event
     reg = _uuid()
+    ref_ev = _uuid()  # dedicated, otherwise-clean event so no other rule cascades
+    cur.execute(
+        "INSERT INTO events (id, org_id, site_id, created_at, created_by, updated_at, deleted_at,"
+        " title, starts_at, ends_at, capacity, registration_count, waitlist_count, remaining_slots, currency)"
+        " VALUES (%s,%s,%s,%s,%s,%s,NULL,%s,%s,%s,%s,%s,%s,%s,%s)",
+        (ref_ev, *_base(now).values(), "event-refs-fixture",
+         now + timedelta(days=7), now + timedelta(days=8),
+         10, 1, 0, 9, "CNY"))  # counter matches its 1 registered row (no cascade)
     cur.execute(
         "INSERT INTO registrations (id, org_id, site_id, created_at, created_by, updated_at, deleted_at, event_id, member_id, status)"
         " VALUES (%s,%s,%s,%s,%s,%s,NULL,%s,%s,%s)",
-        (reg, *_base(now).values(), ids["event"], _uuid(), "registered"))
+        (reg, *_base(now).values(), ref_ev, _uuid(), "registered"))
     out["registration_refs_exist"] = reg
 
     vid = _uuid()  # opportunity_company_exists: dangling company
