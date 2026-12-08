@@ -1,0 +1,206 @@
+{
+  "results": [
+    {
+      "rule_id": "amount_nonnegative_int",
+      "violation_count": 1,
+      "ids_preview": [
+        "b4b20fbe-0b04-4fe9-8d98-55361c7f33f0"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "line_sum_matches_master",
+      "violation_count": 3,
+      "ids_preview": [
+        "021576c2-fbc4-48b6-85cd-551784fc3d2f",
+        "b4b20fbe-0b04-4fe9-8d98-55361c7f33f0",
+        "beccd59f-98b0-43d3-825f-bf13e6eb762c"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "currency_allowed",
+      "violation_count": 1,
+      "ids_preview": [
+        "021576c2-fbc4-48b6-85cd-551784fc3d2f"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "waitlist_count_matches",
+      "violation_count": 1,
+      "ids_preview": [
+        "29f6ced9-13f4-468d-b663-e7a6cbdfdbf2"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "remaining_slots_nonnegative",
+      "violation_count": 1,
+      "ids_preview": [
+        "6b4dc6c0-18ed-4a9f-bf54-e6d53e0f56f8"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "opportunity_status_allowed",
+      "violation_count": 1,
+      "ids_preview": [
+        "f150f55c-7585-444c-9935-93fa45a803a9"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "transition_allowed",
+      "violation_count": 1,
+      "ids_preview": [
+        "9eb65314-f575-469d-bd03-de0659a91cef"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "no_followup_after_close",
+      "violation_count": 1,
+      "ids_preview": [
+        "22f2718b-be2a-47bf-bb38-af12b372e021"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "registration_refs_exist",
+      "violation_count": 1,
+      "ids_preview": [
+        "6180ed23-e487-4838-afb6-c464396061cb"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "opportunity_company_exists",
+      "violation_count": 1,
+      "ids_preview": [
+        "bdad6545-8db0-4782-962d-d645dd5ce225"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "soft_deleted_contact_not_active",
+      "violation_count": 1,
+      "ids_preview": [
+        "220d217e-3c15-4a7a-a649-982ebdd831ec"
+      ],
+      "error": null
+    },
+    {
+      "rule_id": "created_before_updated_and_event_window",
+      "violation_count": 1,
+      "ids_preview": [
+        "2e3e680d-9cab-42ba-b46f-704bd80972bc"
+      ],
+      "error": null
+    }
+  ],
+  "query_log": [
+    {
+      "rule_id": "amount_nonnegative_int",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT id FROM orders WHERE total_cents < 0 UNION ALL SELECT id FROM order_items WHERE amount_cents < 0",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.553246+00:00"
+    },
+    {
+      "rule_id": "line_sum_matches_master",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT o.id FROM orders o LEFT JOIN ( SELECT order_id, SUM(amount_cents) AS item_sum FROM order_items GROUP BY order_id ) i ON i.order_id = o.id WHERE COALESCE(i.item_sum, 0) <> o.total_cents",
+      "violation_count": 3,
+      "ts": "2026-12-08T05:48:02.556367+00:00"
+    },
+    {
+      "rule_id": "currency_allowed",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT id FROM orders WHERE currency NOT IN ('CNY', 'USD') UNION SELECT id FROM events WHERE currency NOT IN ('CNY', 'USD')",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.558531+00:00"
+    },
+    {
+      "rule_id": "registration_count_matches",
+      "enabled": false,
+      "executed": false,
+      "ts": "2026-12-08T05:48:02.558558+00:00"
+    },
+    {
+      "rule_id": "waitlist_count_matches",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT e.id FROM events e WHERE e.waitlist_count <> ( SELECT COUNT(*) FROM registrations r WHERE r.event_id = e.id AND r.status = 'waitlisted' AND r.deleted_at IS NULL )",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.560526+00:00"
+    },
+    {
+      "rule_id": "remaining_slots_nonnegative",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT id FROM events WHERE remaining_slots < 0",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.561318+00:00"
+    },
+    {
+      "rule_id": "opportunity_status_allowed",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT id FROM opportunities WHERE status NOT IN ('new', 'contacted', 'proposal', 'won', 'lost')",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.562485+00:00"
+    },
+    {
+      "rule_id": "transition_allowed",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT h.id FROM opportunity_status_history h LEFT JOIN allowed_status_transitions t ON t.from_status = h.from_status AND t.to_status = h.to_status WHERE t.from_status IS NULL",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.567417+00:00"
+    },
+    {
+      "rule_id": "no_followup_after_close",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT f.id FROM opportunity_followups f JOIN opportunities o ON o.id = f.opportunity_id WHERE o.closed_at IS NOT NULL AND f.followed_at > o.closed_at",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.569563+00:00"
+    },
+    {
+      "rule_id": "registration_refs_exist",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT r.id FROM registrations r LEFT JOIN events e ON e.id = r.event_id AND e.deleted_at IS NULL LEFT JOIN members m ON m.id = r.member_id AND m.deleted_at IS NULL WHERE e.id IS NULL OR m.id IS NULL",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.571262+00:00"
+    },
+    {
+      "rule_id": "opportunity_company_exists",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT o.id FROM opportunities o LEFT JOIN companies c ON c.id = o.company_id AND c.deleted_at IS NULL WHERE c.id IS NULL",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.572632+00:00"
+    },
+    {
+      "rule_id": "soft_deleted_contact_not_active",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT c.id FROM contacts c JOIN companies co ON co.id = c.company_id WHERE co.deleted_at IS NOT NULL AND c.is_active AND c.deleted_at IS NULL",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.573988+00:00"
+    },
+    {
+      "rule_id": "created_before_updated_and_event_window",
+      "enabled": true,
+      "executed": true,
+      "sql": "SELECT id FROM events WHERE created_at > updated_at UNION SELECT id FROM opportunities WHERE created_at > updated_at UNION SELECT id FROM events WHERE ends_at <= starts_at",
+      "violation_count": 1,
+      "ts": "2026-12-08T05:48:02.574792+00:00"
+    }
+  ]
+}

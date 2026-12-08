@@ -1,0 +1,102 @@
+{
+  "count": 1,
+  "last": {
+    "generated_at": "2026-12-08T05:47:18.727293+00:00",
+    "rules": [
+      {
+        "rule_id": "amount_nonnegative_int",
+        "violation_count": 1,
+        "ids_preview": [
+          "b4b20fbe-0b04-4fe9-8d98-55361c7f33f0"
+        ]
+      },
+      {
+        "rule_id": "line_sum_matches_master",
+        "violation_count": 3,
+        "ids_preview": [
+          "021576c2-fbc4-48b6-85cd-551784fc3d2f",
+          "b4b20fbe-0b04-4fe9-8d98-55361c7f33f0",
+          "beccd59f-98b0-43d3-825f-bf13e6eb762c"
+        ]
+      },
+      {
+        "rule_id": "currency_allowed",
+        "violation_count": 1,
+        "ids_preview": [
+          "021576c2-fbc4-48b6-85cd-551784fc3d2f"
+        ]
+      },
+      {
+        "rule_id": "registration_count_matches",
+        "violation_count": 2,
+        "ids_preview": [
+          "0cb37b32-119b-4e7c-a5e8-432da4fb2aaa",
+          "de7ec40e-5c24-4abe-af7c-85cff791b1d2"
+        ]
+      },
+      {
+        "rule_id": "waitlist_count_matches",
+        "violation_count": 1,
+        "ids_preview": [
+          "29f6ced9-13f4-468d-b663-e7a6cbdfdbf2"
+        ]
+      },
+      {
+        "rule_id": "remaining_slots_nonnegative",
+        "violation_count": 1,
+        "ids_preview": [
+          "6b4dc6c0-18ed-4a9f-bf54-e6d53e0f56f8"
+        ]
+      },
+      {
+        "rule_id": "opportunity_status_allowed",
+        "violation_count": 1,
+        "ids_preview": [
+          "f150f55c-7585-444c-9935-93fa45a803a9"
+        ]
+      },
+      {
+        "rule_id": "transition_allowed",
+        "violation_count": 1,
+        "ids_preview": [
+          "9eb65314-f575-469d-bd03-de0659a91cef"
+        ]
+      },
+      {
+        "rule_id": "no_followup_after_close",
+        "violation_count": 1,
+        "ids_preview": [
+          "22f2718b-be2a-47bf-bb38-af12b372e021"
+        ]
+      },
+      {
+        "rule_id": "registration_refs_exist",
+        "violation_count": 1,
+        "ids_preview": [
+          "6180ed23-e487-4838-afb6-c464396061cb"
+        ]
+      },
+      {
+        "rule_id": "opportunity_company_exists",
+        "violation_count": 1,
+        "ids_preview": [
+          "bdad6545-8db0-4782-962d-d645dd5ce225"
+        ]
+      },
+      {
+        "rule_id": "soft_deleted_contact_not_active",
+        "violation_count": 1,
+        "ids_preview": [
+          "220d217e-3c15-4a7a-a649-982ebdd831ec"
+        ]
+      },
+      {
+        "rule_id": "created_before_updated_and_event_window",
+        "violation_count": 1,
+        "ids_preview": [
+          "2e3e680d-9cab-42ba-b46f-704bd80972bc"
+        ]
+      }
+    ]
+  }
+}
